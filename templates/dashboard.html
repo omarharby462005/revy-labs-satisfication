@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block tools %}<form action="/logout" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Sign out</button></form>{% endblock %}
+{% block body %}
+<main>
+<h1>Patient satisfaction</h1>
+<form id="filters">
+<select name="period" aria-label="Date range"><option value="all">All time</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="7">Last seven days</option><option value="30">Last 30 days</option><option value="custom">Custom dates</option></select>
+<span hidden><input type="date" name="start" aria-label="From"> – <input type="date" name="end" aria-label="Through"></span>
+<select name="low" aria-label="Satisfaction"><option value="0">All responses</option><option value="1">Low satisfaction</option></select>
+<select name="extra" aria-label="Additional feedback"><option value="">All feedback types</option><option value="written">Written feedback</option><option value="voice">Voice feedback</option><option value="any">Any additional feedback</option></select>
+<select name="status" aria-label="Evaluation status"><option value="">All evaluations</option><option value="completed">Completed</option><option value="incomplete">Incomplete</option><option value="in_progress">In progress</option></select>
+<output></output>
+</form>
+<div id="stats"></div>
+<p>Positive and negative use overall experience scores of 4–5 and 1–2 respectively. Low satisfaction includes any answer of 1–2. All figures reflect the filters.</p>
+<div id="charts"></div>
+<div class="card"><h2>Individual responses</h2><p>Egypt local time · Select a response to review its answers</p>
+<div class="table"><table><thead><tr>{% for title in ['ID','Date','Time','Overall','Reception','Waiting','Collection','Cleanliness','Answered','Status','Average','Additional feedback'] %}<th>{{ title }}</th>{% endfor %}</tr></thead><tbody></tbody></table></div>
+<div id="pager"><button>Previous</button><span></span><button>Next</button></div></div>
+</main>
+<dialog><article></article><form method="dialog"><button class="primary">Close</button></form></dialog>
+<script defer src="/static/js/dashboard.js"></script>
+{% endblock %}

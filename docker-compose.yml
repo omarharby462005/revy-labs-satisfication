@@ -1,0 +1,15 @@
+services:
+  kiosk:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    volumes:
+      - feedback:/data
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 30s
+      timeout: 5s
+volumes:
+  feedback:

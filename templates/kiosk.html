@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block mode %}kiosk{% endblock %}
+{% block tools %}<nav dir="ltr"><button lang="en">English</button><button lang="ar">العربية</button></nav>{% endblock %}
+{% block body %}
+<main aria-live="polite" data-config='{{ settings|tojson }}'></main>
+<footer></footer>
+<script defer src="/static/js/progress.js"></script>
+<script defer src="/static/js/extra.js"></script>
+<script defer src="/static/js/kiosk.js"></script>
+{% endblock %}

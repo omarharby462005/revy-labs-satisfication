@@ -1,0 +1,13 @@
+**
+!requirements.txt
+!app.py
+!config.py
+!models/**
+!services/**
+!routes/**
+!migrations/**
+!static/**
+!templates/**
+**/__pycache__/
+**/*.pyc
+static/logo.svg
