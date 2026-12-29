@@ -16,7 +16,7 @@ let page=1, version=0
 
 function chart(title, items, max){
  return `<div class="card"><h3>${title}</h3>${items.map(([label,value],i)=>
- `<div class="bar">${label}<b>${value??'---'}</b><div><div style="width:${max?100*value/max:0}%;background:${title.startsWith('Overall')?colors[i]:'#227be9'}"></div></div></div>`).join('')}</div>`
+ `<div class="bar">${label}<b>${value??'---'}</b><div><div style="width:${max?100*value/max:0}%;background:${title.startsWith('Overall')?colors[i]:'#f37409'}"></div></div></div>`).join('')}</div>`
 }
 function render(data){
  const {scores,distribution:d,total,trend,rows,pages}=data

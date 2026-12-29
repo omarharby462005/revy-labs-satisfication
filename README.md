@@ -1,4 +1,4 @@
-# Revy Labs
+# Daman Labs
 
 Keep the Compose project name and the existing `feedback` volume. Run `docker compose up -d --build --wait` and check `docker compose ps`. Open http://localhost:8080/ or /dashboard. The local demo uses admin / 12345. The microphone needs browser permission and localhost or HTTPS.
 

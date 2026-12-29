@@ -11,7 +11,7 @@ def settings():
     env = os.environ
     if not env.get("SECRET_KEY") or not env.get("STAFF_HASH"):
         raise RuntimeError("Missing staff hash or secret")
-    name = env.get("LAB_NAME", "Revy Labs")
+    name = env.get("LAB_NAME", "Daman Labs")
     path = Path(env.get("DATABASE", ROOT / "instance" / "lab.db")).resolve()
     path.parent.mkdir(parents=True, exist_ok=True)
     return dict(
@@ -29,9 +29,9 @@ def settings():
         SQLALCHEMY_ENGINE_OPTIONS={"connect_args": {"timeout": 5}, "hide_parameters": True},
         BRAND=dict(
             name=name,
-            logo=env.get("LOGO", "/static/images/revy.png"),
+            logo=env.get("LOGO", "/static/images/daman.png"),
             name_ar=env.get("LAB_NAME_AR")
-            or ("ريفي لابز" if name == "Revy Labs" else name),
+            or ("معامل ضمان" if name == "Daman Labs" else name),
         ),
         KIOSK=dict(
             language=env.get("LANGUAGE", "ar"),
