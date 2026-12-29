@@ -1,11 +1,13 @@
 {% extends "base.html" %}
+{% block tools %}<nav dir="ltr"><button type="button" lang="en">English</button><button type="button" lang="ar">العربية</button></nav>{% endblock %}
 {% block body %}
 <form class="card login" method="post">
-<h1>Staff sign in</h1>
-<p>Patient satisfaction dashboard</p>
+<h1 data-ar="تسجيل دخول الموظفين" data-en="Staff sign in">Staff sign in</h1>
+<p data-ar="لوحة متابعة رضا المرضى" data-en="Patient satisfaction dashboard">Patient satisfaction dashboard</p>
 <input type="hidden" name="csrf" value="{{ session.csrf }}">
-<label>Username<input name="username" autocomplete="username" required></label>
-<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
-{% if error %}<p role="alert">Incorrect username or password.</p>{% endif %}
-<button class="primary">Sign in</button></form>
+<label><span data-ar="اسم المستخدم" data-en="Username">Username</span><input name="username" autocomplete="username" required></label>
+<label><span data-ar="كلمة المرور" data-en="Password">Password</span><input type="password" name="password" autocomplete="current-password" required></label>
+{% if error %}<p role="alert" data-ar="اسم المستخدم أو كلمة المرور غير صحيحة." data-en="Incorrect username or password.">Incorrect username or password.</p>{% endif %}
+<button class="primary" data-ar="تسجيل الدخول" data-en="Sign in">Sign in</button></form>
+<script defer src="/static/js/staff-lang.js"></script>
 {% endblock %}

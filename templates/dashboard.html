@@ -1,23 +1,24 @@
 {% extends "base.html" %}
-{% block tools %}<form action="/logout" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Sign out</button></form>{% endblock %}
+{% block tools %}<div class="tools"><nav dir="ltr"><button type="button" lang="en">English</button><button type="button" lang="ar">العربية</button></nav><form action="/logout" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button data-ar="تسجيل الخروج" data-en="Sign out">Sign out</button></form></div>{% endblock %}
 {% block body %}
 <main>
-<h1>Patient satisfaction</h1>
+<h1 data-ar="رضا المرضى" data-en="Patient satisfaction">Patient satisfaction</h1>
 <form id="filters">
-<select name="period" aria-label="Date range"><option value="all">All time</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="7">Last seven days</option><option value="30">Last 30 days</option><option value="custom">Custom dates</option></select>
-<span hidden><input type="date" name="start" aria-label="From"> – <input type="date" name="end" aria-label="Through"></span>
-<select name="low" aria-label="Satisfaction"><option value="0">All responses</option><option value="1">Low satisfaction</option></select>
-<select name="extra" aria-label="Additional feedback"><option value="">All feedback types</option><option value="written">Written feedback</option><option value="voice">Voice feedback</option><option value="any">Any additional feedback</option></select>
-<select name="status" aria-label="Evaluation status"><option value="">All evaluations</option><option value="completed">Completed</option><option value="incomplete">Incomplete</option><option value="in_progress">In progress</option></select>
+<select name="period" aria-label="Date range" data-aria-ar="الفترة الزمنية" data-aria-en="Date range"><option value="all" data-ar="كل الأوقات" data-en="All time">All time</option><option value="today" data-ar="اليوم" data-en="Today">Today</option><option value="yesterday" data-ar="أمس" data-en="Yesterday">Yesterday</option><option value="7" data-ar="آخر ٧ أيام" data-en="Last seven days">Last seven days</option><option value="30" data-ar="آخر ٣٠ يوماً" data-en="Last 30 days">Last 30 days</option><option value="custom" data-ar="تاريخ محدد" data-en="Custom dates">Custom dates</option></select>
+<span hidden><input type="date" name="start" aria-label="From" data-aria-ar="من" data-aria-en="From"> – <input type="date" name="end" aria-label="Through" data-aria-ar="إلى" data-aria-en="Through"></span>
+<select name="low" aria-label="Satisfaction" data-aria-ar="مستوى الرضا" data-aria-en="Satisfaction"><option value="0" data-ar="كل التقييمات" data-en="All responses">All responses</option><option value="1" data-ar="تقييمات منخفضة" data-en="Low satisfaction">Low satisfaction</option></select>
+<select name="extra" aria-label="Additional feedback" data-aria-ar="الملاحظات الإضافية" data-aria-en="Additional feedback"><option value="" data-ar="كل أنواع الملاحظات" data-en="All feedback types">All feedback types</option><option value="written" data-ar="ملاحظات مكتوبة" data-en="Written feedback">Written feedback</option><option value="voice" data-ar="رسائل صوتية" data-en="Voice feedback">Voice feedback</option><option value="any" data-ar="أي ملاحظات إضافية" data-en="Any additional feedback">Any additional feedback</option></select>
+<select name="status" aria-label="Evaluation status" data-aria-ar="حالة التقييم" data-aria-en="Evaluation status"><option value="" data-ar="كل الحالات" data-en="All evaluations">All evaluations</option><option value="completed" data-ar="مكتمل" data-en="Completed">Completed</option><option value="incomplete" data-ar="غير مكتمل" data-en="Incomplete">Incomplete</option><option value="in_progress" data-ar="قيد التقييم" data-en="In progress">In progress</option></select>
 <output></output>
 </form>
 <div id="stats"></div>
-<p>Positive and negative use overall experience scores of 4–5 and 1–2 respectively. Low satisfaction includes any answer of 1–2. All figures reflect the filters.</p>
+<p data-ar="يُحتسب التقييم الإيجابي والسلبي من درجات التجربة العامة ٤–٥ و ١–٢ على الترتيب. التقييمات المنخفضة تشمل أي إجابة بدرجة ١–٢. جميع الأرقام تعكس الفلاتر المحددة." data-en="Positive and negative use overall experience scores of 4–5 and 1–2 respectively. Low satisfaction includes any answer of 1–2. All figures reflect the filters.">Positive and negative use overall experience scores of 4–5 and 1–2 respectively. Low satisfaction includes any answer of 1–2. All figures reflect the filters.</p>
 <div id="charts"></div>
-<div class="card"><h2>Individual responses</h2><p>Egypt local time · Select a response to review its answers</p>
-<div class="table"><table><thead><tr>{% for title in ['ID','Date','Time','Overall','Reception','Waiting','Collection','Cleanliness','Answered','Status','Average','Additional feedback'] %}<th>{{ title }}</th>{% endfor %}</tr></thead><tbody></tbody></table></div>
-<div id="pager"><button>Previous</button><span></span><button>Next</button></div></div>
+<div class="card"><h2 data-ar="التقييمات الفردية" data-en="Individual responses">Individual responses</h2><p data-ar="بتوقيت مصر المحلي · اختر تقييماً لعرض إجاباته" data-en="Egypt local time · Select a response to review its answers">Egypt local time · Select a response to review its answers</p>
+<div class="table"><table><thead><tr>{% for en, ar in [('ID','الرقم'),('Date','التاريخ'),('Time','الوقت'),('Overall','العام'),('Reception','الاستقبال'),('Waiting','الانتظار'),('Collection','العينة'),('Cleanliness','النظافة'),('Answered','المجاب'),('Status','الحالة'),('Average','المتوسط'),('Additional feedback','ملاحظات إضافية')] %}<th data-ar="{{ ar }}" data-en="{{ en }}">{{ en }}</th>{% endfor %}</tr></thead><tbody></tbody></table></div>
+<div id="pager"><button data-ar="السابق" data-en="Previous">Previous</button><span></span><button data-ar="التالي" data-en="Next">Next</button></div></div>
 </main>
-<dialog><article></article><form method="dialog"><button class="primary">Close</button></form></dialog>
+<dialog><article></article><form method="dialog"><button class="primary" data-ar="إغلاق" data-en="Close">Close</button></form></dialog>
+<script defer src="/static/js/staff-lang.js"></script>
 <script defer src="/static/js/dashboard.js"></script>
 {% endblock %}

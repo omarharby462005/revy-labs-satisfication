@@ -4,8 +4,9 @@ body{margin:0;font:500 16px/1.55 Cairo,sans-serif;color:#4a2208;background:#fff8
 button,input,select{font:inherit;color:inherit;border:0;border-radius:14px;padding:.6em 1em;background:white}
 button{cursor:pointer;font-weight:750;touch-action:manipulation;transition:transform .2s,box-shadow .2s}
 button:active{transform:scale(.94)}
-header,strong,footer,small,.primary{display:flex;align-items:center;gap:.55em}
+header,strong,footer,small,.primary,.tools{display:flex;align-items:center;gap:.55em}
 header{justify-content:space-between;padding:20px 5%;direction:ltr}
+.tools{gap:.8em}
 strong{font-weight:850;font-size:1.45em;letter-spacing:-.04em}
 strong img{height:1.75em;max-width:4em;object-fit:contain}
 svg{width:1.25em;vertical-align:middle}
@@ -16,7 +17,8 @@ svg{width:1.25em;vertical-align:middle}
 .kiosk header{font-size:1.1em}
 nav{background:white;border-radius:3em;padding:.2em;box-shadow:0 .3em 1em #9a420014;font-size:.85em}
 nav button{border-radius:3em;padding:.5em 1em}
-[aria-pressed=true]{background:#f37409;color:white}
+.staff nav button{background:transparent}
+.staff nav button[aria-pressed=true],nav button[aria-pressed=true]{background:#f37409;color:white}
 .kiosk main{align-self:center;width:100%;transition:opacity .16s,transform .16s}
 section{animation:enter .38s ease-out}
 .exit{opacity:0;transform:translateY(-.6em)}
@@ -66,7 +68,7 @@ footer{font-size:.86em}
 .login input,.staff .primary{width:100%;margin:.5em 0 1em}
 .staff input,select{border:1px solid #f2d5b8}
 #filters,#pager{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:1em 0}
-output{margin:0 0 0 auto}
+output{margin:0;margin-inline-start:auto}
 #charts,#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:1.4em 0}
 #stats{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 #stats strong{font-size:2em;color:#e55f00}
@@ -76,14 +78,14 @@ output{margin:0 0 0 auto}
 .staff .card{padding:1.15em}
 .staff #stats,.staff #charts{margin:1em 0}
 .staff td{padding:.45em .8em}
-.staff b{float:right}
+.staff b{float:inline-end}
 .staff svg{width:1.55em}
 .bar{font-size:.93em;margin:.7em 0}
 .bar div{background:#fff1e3;border-radius:1em;height:8px;margin-top:.4em}
 .trend{height:185px;display:flex;align-items:end;gap:3px;border-bottom:1px solid #fde2c8;margin-bottom:.6em}
 .trend div{flex:1;background:#ffb36b;border-radius:6px 6px 0 0;text-align:center;line-height:1;min-height:17px;font-size:.8em}
 .table{overflow:auto}
-table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap}
+table{width:100%;text-align:start;border-collapse:collapse;white-space:nowrap}
 td,th{padding:.8em;border-bottom:1px solid #fdebd9}
 tbody tr{cursor:pointer}
 th,tbody tr:hover,.staff button:not(.primary){background:#fff3e6}
