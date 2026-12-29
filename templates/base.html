@@ -5,6 +5,6 @@
 <link rel="stylesheet" href="/static/css/extra.css">
 <script defer src="/static/js/art.js"></script>
 <body class="{% block mode %}staff{% endblock %}">
-<header><strong dir="ltr"><img src="{{ logo }}" alt="">{{ name }}</strong>{% block tools %}{% endblock %}</header>
+<header><strong dir="ltr"><img src="{{ logo }}" alt=""><span data-ar="{{ name_ar }}" data-en="{{ name }}">{{ name }}</span></strong>{% block tools %}{% endblock %}</header>
 {% block body %}{% endblock %}
 </body></html>

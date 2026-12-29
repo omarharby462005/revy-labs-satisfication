@@ -30,6 +30,8 @@ function welcome(lang=config.language){
  en=lang==='en'
  document.documentElement.lang=t('ar','en')
  document.title=document.querySelector('title').dataset[document.documentElement.lang]
+ const brand=document.querySelector('header strong span')
+ if(brand)brand.textContent=brand.dataset[document.documentElement.lang]
  document.documentElement.dir=t('rtl','ltr')
  nav.hidden=false
  for(const b of nav.children){
